@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Minerva Inquiry Copilot Settings</title>
+    <style>
+      :root {
+        color: #172033;
+        background: #f6f8fb;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      body {
+        min-width: 520px;
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      h1 {
+        margin: 0 0 4px;
+        font-size: 22px;
+      }
+
+      p {
+        color: #5e6a7d;
+      }
+
+      section {
+        margin-top: 18px;
+        padding: 16px;
+        border: 1px solid rgba(23, 32, 51, 0.12);
+        border-radius: 8px;
+        background: #ffffff;
+      }
+
+      h2 {
+        margin: 0 0 12px;
+        font-size: 15px;
+      }
+
+      label {
+        display: block;
+        margin: 12px 0 5px;
+        font-weight: 700;
+      }
+
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 9px 10px;
+        border: 1px solid rgba(23, 32, 51, 0.18);
+        border-radius: 7px;
+        color: #172033;
+        font: inherit;
+      }
+
+      textarea {
+        min-height: 86px;
+        resize: vertical;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 10px 0;
+        font-weight: 500;
+      }
+
+      .check input {
+        width: auto;
+      }
+
+      button {
+        border: 1px solid #1f3b73;
+        border-radius: 7px;
+        padding: 9px 12px;
+        background: #1f3b73;
+        color: #ffffff;
+        cursor: pointer;
+        font: 700 13px Inter, ui-sans-serif, system-ui, sans-serif;
+      }
+
+      button.secondary {
+        border-color: rgba(23, 32, 51, 0.18);
+        background: #ffffff;
+        color: #172033;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      .note {
+        padding: 10px;
+        border-radius: 8px;
+        background: #fff8e8;
+        color: #503b00;
+        font-size: 13px;
+      }
+
+      #status {
+        min-height: 20px;
+        margin-top: 12px;
+        color: #16652f;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Minerva Inquiry Copilot</h1>
+    <p>Configure the human-confirmation assistant for the admissions inbox.</p>
+
+    <section>
+      <h2>Recipient Gate</h2>
+      <label for="recipientAddresses">Direct recipient addresses, one per line</label>
+      <textarea id="recipientAddresses"></textarea>
+      <label class="check">
+        <input type="checkbox" id="autoAnalyze">
+        Analyze automatically when an inquiry opens
+      </label>
+    </section>
+
+    <section>
+      <h2>Drafting</h2>
+      <label for="provider">Drafting mode</label>
+      <select id="provider">
+        <option value="local">Local snippets only</option>
+        <option value="openai">OpenAI with local snippet grounding</option>
+      </select>
+      <div class="row">
+        <div>
+          <label for="model">OpenAI model</label>
+          <input id="model" type="text" placeholder="gpt-4.1-mini">
+        </div>
+        <div>
+          <label for="openaiApiKey">OpenAI API key</label>
+          <input id="openaiApiKey" type="password" autocomplete="off">
+        </div>
+      </div>
+      <div class="note">
+        If OpenAI mode is enabled, visible inquiry content is sent to the API for drafting. Keep local mode on if you want no external AI calls.
+      </div>
+    </section>
+
+    <section>
+      <h2>Logging</h2>
+      <label for="spreadsheetUrl">Google Sheet</label>
+      <input id="spreadsheetUrl" type="url" readonly>
+      <label for="webhookUrl">Google Apps Script webhook URL</label>
+      <input id="webhookUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+      <label class="check">
+        <input type="checkbox" id="storeLocal">
+        Keep a local browser log
+      </label>
+      <label class="check">
+        <input type="checkbox" id="logFullEmailContent">
+        Log full email content instead of redacted content
+      </label>
+      <div class="note">
+        Full email content can include sensitive applicant information. Use a restricted Google Sheet if you enable it.
+      </div>
+      <div class="actions">
+        <button type="button" class="secondary" id="downloadLogs">Download local CSV</button>
+        <button type="button" class="secondary" id="clearLogs">Clear local log</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Snippet Sheet</h2>
+      <label for="snippetSpreadsheetUrl">Spreadsheet used for reply snippets</label>
+      <input id="snippetSpreadsheetUrl" type="url">
+      <div class="note">
+        The copilot reads rows marked "yes" in the usable-for-agents column and skips tech snippets.
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="button" id="save">Save settings</button>
+    </div>
+    <div id="status"></div>
+
+    <script src="options.js"></script>
+  </body>
+</html>

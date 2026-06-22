@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Minerva Inquiry Copilot",
+  "description": "Suggests admissions inbox replies and actions for human confirmation.",
+  "version": "0.1.0",
+  "permissions": [
+    "storage",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://apply.minerva.edu/manage/inbox/*",
+    "https://api.openai.com/*",
+    "https://docs.google.com/spreadsheets/*",
+    "https://script.google.com/*",
+    "https://script.googleusercontent.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://apply.minerva.edu/manage/inbox/*"
+      ],
+      "js": [
+        "snippets.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "options_page": "options.html",
+  "action": {
+    "default_title": "Minerva Inquiry Copilot",
+    "default_popup": "options.html"
+  }
+}
